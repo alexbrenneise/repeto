@@ -1,0 +1,3012 @@
+/* =====================================================================
+   DASHBOARD — Tochka-style pass (2026-04-23)
+   Everything below is scoped to `.repeto-tochka-dash` so it never leaks to
+   the rest of the app. Color/typography/radius tokens are isolated here in
+   a dedicated dashboard stylesheet.
+   ===================================================================== */
+.repeto-tochka-dash {
+    /* Tochka palette (flat, light) */
+    --t-surface: #FFFFFF;
+    --t-bg-neutral1: #F4F4F4;
+    --t-bg-neutral2: #EEEEEE;
+    --t-bg-neutral3: #E1E1E1;
+    --t-text-primary: #1C1C1E;
+    --t-text-secondary: #6E6E74;
+    --t-text-tertiary: #8A8A8E;
+    --t-brand: #005BAC;
+    --t-brand-hover: #004D90;
+    --t-brand-soft: #E6F1FA;
+    --t-brand-soft-strong: #D4E8F7;
+    --t-success: #3F9180;
+    --t-success-bg: #DDF8EF;
+    --t-error: #D84D4D;
+    --t-error-bg: #F9EBEA;
+    --t-warning-bg: #FBEFD2;
+    --t-divider-soft: #E5E5EA;
+    --t-text-subtle: #A1A1A6;
+    --t-brand-soft-hover: #C3DEF3;
+    --t-brand-soft-alt: #EBF4FB;
+    --t-brand-soft-alt-2: #F2F8FD;
+    --t-brand-soft-alt-3: #DFECF8;
+    --t-brand-soft-alt-4: #D7E7F7;
+    --t-brand-soft-alt-5: #CDE0F4;
+    --t-brand-ink-strong: #0B4A84;
+    --t-brand-deep: #003F73;
+    --t-brand-outline: #8AB8DD;
+    --t-brand-ghost: #E6F1FA;
+    --t-success-line: #E4EFE8;
+    --t-success-line-strong: #D9E6DE;
+    --t-surface-ghost-hover: #F6F6F6;
+    --t-outline-muted: #B9BBC2;
+    --t-surface-ghost: #F1F1F3;
+    --t-surface-ghost-strong: #E4E4E8;
+    --t-line-ghost: #D3D3D9;
+    --t-success-soft: #EEF4F0;
+    --t-success-ink: #4A7A63;
+    --t-segment-active: #5A9DD1;
+    --t-segment-planned: #7BB4DB;
+    --t-segment-cancelled: #F0B6B6;
+    --t-segment-current: #2D7FBE;
+    --t-segment-marker: #4D95CD;
+    --t-segment-major: #8FC784;
+    --t-segment-medium: #9DBCE0;
+    --t-border-strong-soft: #D4D4D4;
+    --t-debt-owed: #D0342C;
+    --t-debt-credit: #2E7D55;
+    --t-tooltip-bg: #1C1C1E;
+    --t-tooltip-text: #FFFFFF;
+    --t-tooltip-muted: #D9D9DE;
+    --t-tooltip-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    --t-black: #000000;
+
+    --t-radius: 14px;
+    --t-radius-sm: 10px;
+    --t-radius-pill: 999px;
+    --t-border: 1px solid var(--t-bg-neutral2);
+    --t-gap: 12px;
+    --t-pad-card: 14px 16px;
+    --t-pad-card-lg: 16px 18px;
+
+    color: var(--t-text-primary);
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash {
+    --t-surface: var(--surface-card, #2a252c);
+    --t-bg-neutral1: var(--surface-subtle, #312b35);
+    --t-bg-neutral2: var(--border-subtle, #4a4250);
+    --t-bg-neutral3: var(--border-strong, #5d5365);
+    --t-text-primary: var(--text-primary, #f4effa);
+    --t-text-secondary: var(--text-secondary, #b9afca);
+    --t-text-tertiary: var(--text-tertiary, #9d90b2);
+    --t-brand: var(--accent);
+    --t-brand-hover: var(--accent-hover);
+    --t-brand-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+    --t-brand-soft-strong: color-mix(in srgb, var(--accent) 28%, transparent);
+    --t-success: #8adab8;
+    --t-success-bg: rgba(138, 218, 184, 0.2);
+    --t-error: #f08f9a;
+    --t-error-bg: rgba(240, 143, 154, 0.18);
+    --t-warning-bg: rgba(251, 239, 210, 0.18);
+    --t-divider: color-mix(in srgb, var(--t-bg-neutral2) 75%, transparent);
+    --t-divider-soft: color-mix(in srgb, var(--t-bg-neutral2) 55%, transparent);
+    --t-text-subtle: color-mix(in srgb, var(--t-text-secondary) 78%, transparent);
+    --t-brand-soft-hover: color-mix(in srgb, var(--accent) 34%, transparent);
+    --t-brand-soft-alt: color-mix(in srgb, var(--accent) 22%, transparent);
+    --t-brand-soft-alt-2: color-mix(in srgb, var(--accent) 14%, transparent);
+    --t-brand-soft-alt-3: color-mix(in srgb, var(--accent) 18%, var(--t-bg-neutral1));
+    --t-brand-soft-alt-4: color-mix(in srgb, var(--accent) 22%, var(--t-bg-neutral1));
+    --t-brand-soft-alt-5: color-mix(in srgb, var(--accent) 28%, var(--t-bg-neutral1));
+    --t-brand-ink-strong: color-mix(in srgb, var(--t-brand) 65%, var(--t-text-primary));
+    --t-brand-deep: color-mix(in srgb, var(--t-brand) 58%, var(--t-text-primary));
+    --t-brand-outline: color-mix(in srgb, var(--t-brand) 52%, transparent);
+    --t-brand-ghost: color-mix(in srgb, var(--t-brand) 22%, transparent);
+    --t-success-line: color-mix(in srgb, var(--t-success) 34%, transparent);
+    --t-success-line-strong: color-mix(in srgb, var(--t-success) 44%, transparent);
+    --t-surface-ghost-hover: color-mix(in srgb, var(--t-surface) 68%, var(--t-bg-neutral1));
+    --t-outline-muted: color-mix(in srgb, var(--t-text-secondary) 36%, transparent);
+    --t-surface-ghost: color-mix(in srgb, var(--t-surface) 78%, var(--t-bg-neutral1));
+    --t-surface-ghost-strong: color-mix(in srgb, var(--t-surface) 64%, var(--t-bg-neutral1));
+    --t-line-ghost: color-mix(in srgb, var(--t-bg-neutral2) 82%, transparent);
+    --t-success-soft: rgba(138, 218, 184, 0.14);
+    --t-success-ink: #8adab8;
+    --t-segment-active: color-mix(in srgb, var(--t-brand) 70%, transparent);
+    --t-segment-planned: color-mix(in srgb, var(--t-brand) 55%, transparent);
+    --t-segment-cancelled: color-mix(in srgb, var(--t-error) 62%, transparent);
+    --t-segment-current: color-mix(in srgb, var(--t-brand) 78%, transparent);
+    --t-segment-marker: color-mix(in srgb, var(--t-brand) 58%, transparent);
+    --t-segment-major: color-mix(in srgb, var(--t-success) 68%, transparent);
+    --t-segment-medium: color-mix(in srgb, var(--t-brand) 42%, var(--t-success) 28%);
+    --t-border-strong-soft: color-mix(in srgb, var(--t-bg-neutral3) 82%, transparent);
+    --t-debt-owed: #f08f9a;
+    --t-debt-credit: #8adab8;
+    --t-tooltip-bg: #15121b;
+    --t-tooltip-text: var(--t-text-primary);
+    --t-tooltip-muted: var(--t-text-secondary);
+    --t-tooltip-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
+    --t-black: #000000;
+}
+
+/* Reset colors for text helpers within the dashboard so everything reads
+   from Tochka's muted greys, not Gravity defaults. */
+.repeto-tochka-dash .g-text_color_secondary,
+.repeto-tochka-dash .g-text_color_hint {
+    color: var(--t-text-secondary) !important;
+}
+
+/* --- Top-level layout tightness --- */
+.repeto-tochka-dash .repeto-stat-cards,
+.repeto-tochka-dash .repeto-task-tiles,
+.repeto-tochka-dash .repeto-insight-banner {
+    margin-bottom: var(--t-gap);
+}
+
+.repeto-tochka-dash .repeto-dashboard-grid {
+    gap: var(--t-gap);
+    grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.repeto-tochka-dash .repeto-dashboard-grid__main,
+.repeto-tochka-dash .repeto-dashboard-grid__aside {
+    gap: var(--t-gap);
+}
+
+.repeto-tochka-dash .repeto-two-col {
+    gap: var(--t-gap);
+}
+
+/* --- Flat cards --- */
+.repeto-tochka-dash .g-card,
+.repeto-tochka-dash .repeto-section-card {
+    background: var(--t-surface) !important;
+    border: var(--t-border) !important;
+    border-radius: var(--t-radius) !important;
+    box-shadow: none !important;
+    transition: border-color 0.15s ease !important;
+}
+.repeto-tochka-dash .g-card:hover,
+.repeto-tochka-dash .repeto-section-card:hover {
+    border-color: var(--t-bg-neutral3) !important;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* --- Card header / body --- */
+.repeto-tochka-dash .repeto-card-header {
+    padding: 14px 16px 10px;
+    gap: 8px;
+}
+
+.repeto-tochka-dash .repeto-card-header .g-text {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    line-height: 20px !important;
+    letter-spacing: 0.01em !important;
+    color: var(--t-text-primary) !important;
+}
+
+.repeto-tochka-dash .repeto-card-body {
+    padding: 0 16px 16px;
+}
+
+/* --- Stat cards (4 at the top) --- */
+.repeto-tochka-dash .repeto-stat-cards {
+    gap: var(--t-gap);
+}
+
+.repeto-tochka-dash .repeto-stat-card {
+    background: var(--t-surface);
+    border: var(--t-border);
+    border-radius: var(--t-radius);
+    box-shadow: none;
+    padding: 14px 16px;
+    gap: 6px;
+    transition: border-color 0.15s ease;
+}
+.repeto-tochka-dash .repeto-stat-card:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--t-bg-neutral3);
+}
+.repeto-tochka-dash .repeto-stat-card__head {
+    gap: 8px;
+}
+.repeto-tochka-dash .repeto-stat-card__title {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    color: var(--t-text-secondary);
+    max-width: none;
+}
+.repeto-tochka-dash .repeto-stat-card__value {
+    font-size: 24px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--t-text-primary);
+}
+
+/* --- Task tiles --- */
+.repeto-tochka-dash .repeto-task-tiles {
+    gap: var(--t-gap);
+}
+.repeto-tochka-dash .repeto-task-tile {
+    min-height: 88px;
+    padding: 14px 16px;
+    border-radius: var(--t-radius);
+    background: var(--t-brand-soft);
+    border: 1px solid transparent;
+    gap: 4px;
+}
+.repeto-tochka-dash .repeto-task-tile:hover {
+    background: var(--t-brand-soft-strong);
+}
+.repeto-tochka-dash .repeto-task-tile--urgent {
+    background: var(--t-brand-soft-strong);
+}
+.repeto-tochka-dash .repeto-task-tile--urgent:hover {
+    background: var(--t-brand-soft-hover);
+}
+.repeto-tochka-dash .repeto-task-tile__kicker {
+    color: var(--t-text-secondary);
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+.repeto-tochka-dash .repeto-task-tile--urgent .repeto-task-tile__kicker {
+    color: var(--t-text-secondary);
+}
+.repeto-tochka-dash .repeto-task-tile__title {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--t-text-primary);
+}
+.repeto-tochka-dash .repeto-task-tile__meta {
+    font-size: 12px;
+    line-height: 15px;
+    color: var(--t-text-tertiary);
+    letter-spacing: 0.01em;
+}
+
+/* --- Insight banner --- */
+.repeto-tochka-dash .repeto-insight-banner {
+    padding: 14px 18px;
+    border-radius: var(--t-radius);
+    background: var(--t-brand-soft);
+    border: 1px solid transparent;
+    gap: 16px;
+}
+.repeto-tochka-dash .repeto-insight-banner__title {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--t-text-primary);
+}
+.repeto-tochka-dash .repeto-insight-banner__text {
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.01em;
+    color: var(--t-text-secondary);
+}
+.repeto-tochka-dash .repeto-insight-banner__cta {
+    height: 32px;
+    padding: 0 14px;
+    border-radius: var(--t-radius-sm);
+    background: var(--t-brand);
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.01em;
+}
+.repeto-tochka-dash .repeto-insight-banner__cta:hover {
+    background: var(--t-brand-hover);
+}
+
+/* --- Aside title «Компания» --- */
+
+/* --- Lesson rows (Today, Week) and debt rows — compact Tochka list style --- */
+.repeto-tochka-dash .repeto-week-lesson-row {
+    padding: 10px 16px !important;
+    gap: 10px !important;
+    border-top: 1px solid var(--t-bg-neutral2) !important;
+    transition: background-color 0.15s ease !important;
+}
+.repeto-tochka-dash .repeto-week-lesson-row:hover {
+    background: var(--t-bg-neutral1);
+}
+
+/* Status label in lesson rows */
+.repeto-tochka-dash .g-label {
+    font-size: 11px !important;
+    font-weight: 400 !important;
+    padding: 0 8px !important;
+    height: 18px !important;
+    line-height: 18px !important;
+    border-radius: 6px !important;
+    letter-spacing: 0.01em !important;
+}
+
+/* --- Income / conversion card bars — flatter, compact --- */
+
+/* --- Conversion card — compact --- */
+
+/* --- Expiring packages — denser --- */
+.repeto-tochka-dash .repeto-expiring-packages__main-metric-value {
+    font-size: 26px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+.repeto-tochka-dash .repeto-expiring-packages__deadline,
+.repeto-tochka-dash .repeto-expiring-packages__metric {
+    background: var(--t-bg-neutral1);
+    color: var(--t-text-secondary);
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+}
+.repeto-tochka-dash .repeto-expiring-packages__deadline::before {
+    background: var(--t-brand);
+}
+.repeto-tochka-dash .repeto-expiring-packages__item--urgent .repeto-expiring-packages__deadline::before {
+    background: var(--t-error);
+}
+
+/* --- Recent payments feed — tighter --- */
+
+/* --- Dashboard amount pills (positive/negative) --- */
+
+/* --- Section-level typography normalization --- */
+
+/* --- Page title (above everything inside GravityLayout content) --- */
+.repeto-tochka-dash .repeto-page-title {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--t-text-primary);
+    margin: 0 0 12px;
+}
+
+/* --- Buttons/flats inside dashboard stay subtle --- */
+.repeto-tochka-dash .g-button_view_flat {
+    color: var(--t-text-secondary) !important;
+}
+.repeto-tochka-dash .g-button_view_flat:hover {
+    background: var(--t-bg-neutral1) !important;
+    color: var(--t-text-primary) !important;
+}
+
+/* --- Responsive --- */
+@media (max-width: 1200px) {
+    .repeto-tochka-dash .repeto-stat-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 960px) {
+    .repeto-tochka-dash .repeto-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* END DASHBOARD — Tochka-style pass */
+
+/* =====================================================================
+   DASHBOARD — Refinement pass (2026-04-23, v3)
+   Goals: reduce lavender overuse, introduce restrained mint ONLY for
+   enablement banners, tighten metric cards vertically, make aside denser,
+   simplify «Последние оплаты», reduce pill weight, unify paddings.
+   Everything still scoped to `.repeto-tochka-dash`.
+   ===================================================================== */
+.repeto-tochka-dash {
+    /* One spacing system for all card interior paddings */
+    --t-pad-x: 16px;
+    --t-pad-y: 12px;
+
+    /* Restrained mint (derived from Repeto brand green #00AA8D), used only
+       for enablement/positive states. */
+    --t-mint-soft: #EBF6EE;
+    --t-mint-soft-strong: #DBEFE1;
+    --t-mint-border: #CFE8D6;
+    --t-mint-text: #2B6B40;
+
+    /* Divider used everywhere inside the dashboard */
+    --t-divider: #EFEFEF;
+}
+
+/* --- Metric cards: tighter vertical rhythm (~13% shorter) --- */
+.repeto-tochka-dash .repeto-stat-card {
+    padding: 12px 16px;
+    gap: 4px;
+}
+.repeto-tochka-dash .repeto-stat-card__head {
+    gap: 6px;
+}
+.repeto-tochka-dash .repeto-stat-card__title {
+    font-size: 12px;
+    line-height: 15px;
+}
+.repeto-tochka-dash .repeto-stat-card__value {
+    font-size: 22px;
+    line-height: 26px;
+}
+.repeto-tochka-dash .repeto-stat-card__meta {
+    font-size: 11px;
+    line-height: 14px;
+    padding: 0;
+    background: transparent !important;
+}
+
+/* --- Aside: denser, flatter, list-like --- */
+.repeto-tochka-dash .repeto-dashboard-grid__aside .g-card,
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-section-card {
+    border-radius: 12px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-header {
+    padding: 12px 14px 6px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-header .g-text {
+    font-size: 13px !important;
+    line-height: 16px !important;
+    font-weight: 500 !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-body {
+    padding: 0 0 8px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-lesson-row {
+    padding: 8px 14px !important;
+    gap: 8px !important;
+    border-top: 1px solid var(--t-divider) !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-body > *:first-child.repeto-week-lesson-row,
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-body > .repeto-week-lesson-row:first-child {
+    border-top: none !important;
+}
+
+/* --- «Последние оплаты»: operation-row layout (aligned with StudentPortal/PaymentTab) --- */
+.repeto-tochka-dash .repeto-recent-payments__body {
+    gap: 0;
+    padding: 0;
+}
+.repeto-tochka-dash .repeto-recent-payments-card .repeto-card-body {
+    padding: 0 var(--t-pad-x) 4px;
+}
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row {
+    gap: 12px;
+    padding: 10px 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row + .repeto-portal-balance-operation-row {
+    border-top: 1px solid var(--t-divider);
+}
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__icon {
+    width: 36px;
+    height: 36px;
+}
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__icon--payment {
+    background: var(--t-brand-soft-alt);
+    color: var(--t-brand-ink-strong);
+}
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__title {
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--t-text-primary);
+}
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__subtitle {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--t-text-tertiary);
+}
+.repeto-tochka-dash .repeto-recent-payments-ops__pending {
+    color: var(--t-text-secondary);
+    font-weight: 500;
+}
+.repeto-tochka-dash .repeto-recent-payments-ops__balance {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--t-text-tertiary);
+}
+.repeto-tochka-dash .repeto-recent-payments-ops__balance-value {
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__amount {
+    font-size: 14px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+
+/* --- «Последние оплаты»: simplified list rows (no timeline rail) --- */
+.repeto-tochka-dash .repeto-recent-payments__body {
+    gap: 0;
+}
+
+/* --- Reduce amount-pill visual weight: text-only, neutral dark --- */
+
+/* --- Reduce status label weight further; use role-based tints only --- */
+.repeto-tochka-dash .g-label {
+    background: var(--t-bg-neutral1) !important;
+    color: var(--t-text-secondary) !important;
+    font-size: 10px !important;
+    height: 16px !important;
+    line-height: 16px !important;
+    padding: 0 6px !important;
+    border-radius: 4px !important;
+    letter-spacing: 0.02em !important;
+    text-transform: uppercase;
+}
+.repeto-tochka-dash .g-label_theme_success {
+    background: var(--t-success-bg) !important;
+    color: var(--t-success) !important;
+}
+.repeto-tochka-dash .g-label_theme_danger,
+.repeto-tochka-dash .g-label_theme_warning {
+    background: var(--t-bg-neutral1) !important;
+    color: var(--t-text-secondary) !important;
+}
+
+/* --- Card internals: unify paddings to one spacing system --- */
+.repeto-tochka-dash .repeto-card-header {
+    padding: var(--t-pad-y) var(--t-pad-x) 8px;
+}
+.repeto-tochka-dash .repeto-card-body {
+    padding: 0 var(--t-pad-x) var(--t-pad-y);
+}
+
+/* --- Unify dividers across dashboard --- */
+.repeto-tochka-dash .repeto-week-lesson-row {
+    border-top-color: var(--t-divider) !important;
+}
+
+/* --- Insight banner → soft mint (enablement variant) --- */
+/* The banner is a product-enablement notice (not a task), so it moves out
+   of the lavender family into a restrained mint. CTA stays in the main UI
+   accent (purple) to keep color roles consistent across the app. */
+.repeto-tochka-dash .repeto-insight-banner {
+    background: var(--t-mint-soft);
+    border: 1px solid var(--t-mint-border);
+    padding: 12px 16px;
+}
+.repeto-tochka-dash .repeto-insight-banner__title {
+    color: var(--t-text-primary);
+}
+.repeto-tochka-dash .repeto-insight-banner__text {
+    color: var(--t-text-secondary);
+}
+.repeto-tochka-dash .repeto-insight-banner__cta {
+    height: 30px;
+    padding: 0 12px;
+    background: var(--t-text-primary);
+    color: var(--t-surface) !important;
+    font-size: 12px;
+    border-radius: 8px;
+}
+.repeto-tochka-dash .repeto-insight-banner__cta:hover {
+    background: var(--t-black);
+}
+.repeto-tochka-dash .repeto-insight-banner__close {
+    color: var(--t-mint-text);
+}
+.repeto-tochka-dash .repeto-insight-banner__close:hover {
+    background: var(--t-mint-soft-strong);
+    color: var(--t-text-primary);
+}
+
+/* --- Keep task tiles lavender, but slightly calmer --- */
+.repeto-tochka-dash .repeto-task-tile {
+    background: var(--t-brand-soft-alt-2);
+}
+.repeto-tochka-dash .repeto-task-tile:hover {
+    background: var(--t-brand-soft-alt-3);
+}
+.repeto-tochka-dash .repeto-task-tile--urgent {
+    background: var(--t-brand-soft-alt-4);
+}
+.repeto-tochka-dash .repeto-task-tile--urgent:hover {
+    background: var(--t-brand-soft-alt-5);
+}
+
+/* --- Replace brand-colored dots/rails with neutrals to reduce purple noise --- */
+.repeto-tochka-dash .repeto-expiring-packages__deadline::before {
+    background: var(--t-text-tertiary);
+}
+
+/* --- Tighten income/conversion summaries slightly --- */
+.repeto-tochka-dash .repeto-expiring-packages__main-metric-value {
+    font-size: 24px;
+    line-height: 28px;
+}
+/* END DASHBOARD — Refinement pass v3 */
+
+/* =====================================================================
+   DASHBOARD — Correction pass (2026-04-23, v4)
+   Targeted corrections on top of v3. No redesign. All scoped.
+   ===================================================================== */
+
+/* 1. Enablement banner: softer, no black CTA. CTA = light neutral pill with
+   purple text (aligned with main UI accent). */
+.repeto-tochka-dash .repeto-insight-banner {
+    background: var(--t-brand-soft-alt-2);
+    border-color: var(--t-success-line);
+    padding: 12px 14px;
+}
+.repeto-tochka-dash .repeto-insight-banner__title {
+    font-size: 13px;
+    line-height: 18px;
+}
+.repeto-tochka-dash .repeto-insight-banner__text {
+    font-size: 12px;
+    line-height: 16px;
+}
+.repeto-tochka-dash .repeto-insight-banner__cta {
+    background: var(--t-surface) !important;
+    color: var(--t-brand) !important;
+    border: 1px solid var(--t-success-line);
+    height: 28px;
+    padding: 0 12px;
+    font-size: 12px;
+    font-weight: 500;
+    border-radius: 8px;
+    box-shadow: none;
+}
+.repeto-tochka-dash .repeto-insight-banner__cta:hover {
+    background: var(--t-surface-ghost-hover) !important;
+    border-color: var(--t-success-line-strong);
+}
+.repeto-tochka-dash .repeto-insight-banner__close {
+    color: var(--t-text-tertiary);
+}
+.repeto-tochka-dash .repeto-insight-banner__close:hover {
+    background: var(--t-success-line);
+    color: var(--t-text-primary);
+}
+
+/* 2. «Сегодня» strip in weekly schedule — neutral header, no green. */
+.repeto-tochka-dash .repeto-week-day-header {
+    padding: 10px 16px 4px;
+}
+.repeto-tochka-dash .repeto-week-day-header--today {
+    padding: 8px 16px;
+    background: var(--t-bg-neutral1);
+    min-height: 0;
+    display: flex;
+    align-items: center;
+}
+.repeto-tochka-dash .repeto-week-day-header__label {
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    line-height: 14px !important;
+    color: var(--t-text-secondary) !important;
+}
+.repeto-tochka-dash .repeto-week-day-header--today .repeto-week-day-header__label {
+    color: var(--t-text-primary) !important;
+}
+
+/* 3. Status labels — even calmer. Keep success as muted sage, not vivid. */
+.repeto-tochka-dash .g-label {
+    text-transform: none;
+    letter-spacing: 0 !important;
+    font-size: 11px !important;
+    height: 18px !important;
+    line-height: 18px !important;
+    padding: 0 8px !important;
+    border-radius: 4px !important;
+    font-weight: 500 !important;
+}
+.repeto-tochka-dash .g-label_theme_success {
+    background: var(--t-success-soft) !important;
+    color: var(--t-success-ink) !important;
+}
+.repeto-tochka-dash .g-label_theme_normal {
+    background: var(--t-bg-neutral1) !important;
+    color: var(--t-text-secondary) !important;
+}
+
+/* 4. Stat cards — another ~10% vertical tightening. */
+.repeto-tochka-dash .repeto-stat-card {
+    padding: 10px 14px;
+    gap: 2px;
+}
+.repeto-tochka-dash .repeto-stat-card__head {
+    gap: 4px;
+}
+.repeto-tochka-dash .repeto-stat-card__title {
+    font-size: 11px;
+    line-height: 14px;
+}
+.repeto-tochka-dash .repeto-stat-card__value {
+    font-size: 20px;
+    line-height: 24px;
+}
+.repeto-tochka-dash .repeto-stat-card__meta {
+    font-size: 11px;
+    line-height: 13px;
+}
+
+/* 5. Income analytics block — calmer. Thinner bars, lighter fills, lighter
+   legend. Reduce heavy purple. */
+/* Legend dots/squares — neutral on expected, soft purple on received */
+
+/* 6. Right rail — denser, more list-like, subtler separators. */
+.repeto-tochka-dash .repeto-dashboard-grid__aside {
+    gap: 8px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .g-card,
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-section-card {
+    border-radius: 10px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-header {
+    padding: 10px 12px 4px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-header .g-text {
+    font-size: 12px !important;
+    line-height: 16px !important;
+    font-weight: 500 !important;
+    color: var(--t-text-secondary) !important;
+    text-transform: none;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-body {
+    padding: 0 0 4px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-lesson-row {
+    padding: 7px 12px !important;
+    gap: 8px !important;
+    border-top: 1px solid var(--t-divider) !important;
+}
+
+/* =====================================================================
+   Admin verification moderation page
+   Kept here because this stylesheet is guaranteed in the production bundle.
+   ===================================================================== */
+.repeto-admin-page {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.repeto-admin-head,
+.repeto-admin-list,
+.repeto-admin-detail {
+    border-radius: 14px;
+}
+
+.repeto-admin-head {
+    padding: 16px;
+}
+
+.repeto-admin-controls {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.repeto-admin-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.repeto-admin-grid {
+    display: grid;
+    grid-template-columns: minmax(300px, 0.95fr) minmax(0, 1.35fr);
+    gap: 14px;
+    align-items: start;
+}
+
+.repeto-admin-list,
+.repeto-admin-detail {
+    padding: 12px;
+}
+
+.repeto-admin-loader {
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.repeto-admin-list__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.repeto-admin-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid var(--g-color-line-generic);
+    background: var(--g-color-base-float);
+    cursor: pointer;
+    transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.repeto-admin-row:hover {
+    background: var(--g-color-base-generic);
+}
+
+.repeto-admin-row--selected {
+    border-color: color-mix(in srgb, var(--g-color-base-brand) 45%, var(--g-color-line-generic));
+    background: color-mix(in srgb, var(--g-color-base-brand) 10%, var(--g-color-base-float));
+}
+
+.repeto-admin-row__main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.repeto-admin-row__actions {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.repeto-admin-detail__content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.repeto-admin-detail__head {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.repeto-admin-detail__head-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.repeto-admin-detail__section {
+    padding: 12px;
+    border: 1px solid var(--g-color-line-generic);
+    border-radius: 12px;
+    background: var(--g-color-base-float);
+}
+
+.repeto-admin-atom-list {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.repeto-admin-atom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 10px;
+    background: var(--g-color-base-generic);
+    border: 1px solid color-mix(in srgb, var(--g-color-line-generic) 88%, transparent);
+}
+
+.repeto-admin-atom-row__main {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.repeto-admin-file-link {
+    margin-top: 4px;
+    color: var(--g-color-text-link);
+    text-decoration: none;
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.repeto-admin-file-link:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 1080px) {
+    .repeto-admin-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .repeto-admin-list,
+    .repeto-admin-detail {
+        padding: 10px;
+    }
+}
+
+@media (max-width: 720px) {
+    .repeto-admin-head {
+        padding: 12px;
+    }
+
+    .repeto-admin-row,
+    .repeto-admin-atom-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .repeto-admin-row__actions,
+    .repeto-admin-detail__head-toggle {
+        justify-content: space-between;
+        width: 100%;
+    }
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .g-text {
+    font-size: 12px;
+    line-height: 16px;
+}
+
+/* 7. «Последние оплаты» — stricter bank-like rows. Align amount/date. */
+
+/* Reduce decorative weight of badges inside payment rows. */
+
+/* 8. Softer divider between cards in aside; unified divider color. */
+.repeto-tochka-dash hr,
+.repeto-tochka-dash [style*="var(--g-color-line-generic)"] {
+    background: var(--t-divider) !important;
+}
+/* END DASHBOARD — Correction pass v4 */
+
+/* =====================================================================
+   DASHBOARD — Micro-polish pass (2026-04-23, v5)
+   No redesign. No recoloring. Density, rhythm, hierarchy only.
+   ===================================================================== */
+
+/* 1. Top metric cards — another ~9% vertical reduction. */
+.repeto-tochka-dash .repeto-stat-card {
+    padding: 8px 14px 10px;
+    gap: 2px;
+}
+.repeto-tochka-dash .repeto-stat-card__head {
+    gap: 4px;
+}
+.repeto-tochka-dash .repeto-stat-card__title {
+    font-size: 11px;
+    line-height: 14px;
+}
+.repeto-tochka-dash .repeto-stat-card__value {
+    font-size: 19px;
+    line-height: 22px;
+}
+.repeto-tochka-dash .repeto-stat-card__meta {
+    font-size: 11px;
+    line-height: 13px;
+    margin-top: 0;
+}
+
+/* 2. Income card — compact, less empty space. */
+.repeto-tochka-dash .repeto-income-card .repeto-card-header {
+    padding: 10px 14px 6px;
+}
+.repeto-tochka-dash .repeto-income-card .repeto-card-body {
+    padding: 0 14px 12px;
+}
+
+/* 3. Thinner accents — Income / Conversion bars and strokes. */
+.repeto-tochka-dash .repeto-progress-track {
+    height: 4px !important;
+    background: var(--t-bg-neutral2) !important;
+}
+.repeto-tochka-dash .repeto-progress-fill {
+    background: var(--t-segment-planned) !important;
+}
+.repeto-tochka-dash .repeto-expiring-packages__item--urgent .repeto-progress-fill {
+    background: var(--t-segment-cancelled) !important;
+}
+.repeto-tochka-dash .repeto-conversion-card .repeto-card-header {
+    padding: 10px 14px 6px;
+}
+.repeto-tochka-dash .repeto-conversion-card .repeto-card-body {
+    padding: 0 14px 12px;
+}
+
+/* 4. Expiring packages — stronger grouping, less empty space. */
+.repeto-tochka-dash .repeto-expiring-packages .repeto-card-header,
+.repeto-tochka-dash .repeto-expiring-packages-card .repeto-card-header {
+    padding: 10px 14px 6px;
+}
+.repeto-tochka-dash .repeto-expiring-packages {
+    padding: 0 14px 12px !important;
+}
+.repeto-tochka-dash .repeto-expiring-packages__item {
+    padding: 0;
+    gap: 8px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__primary {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    flex: 1 1 auto;
+}
+.repeto-tochka-dash .repeto-expiring-packages__primary .repeto-dashboard-entity-name {
+    font-size: 13px !important;
+    line-height: 16px !important;
+    font-weight: 500 !important;
+    color: var(--t-text-primary) !important;
+}
+.repeto-tochka-dash .repeto-expiring-packages__subject {
+    font-size: 11px !important;
+    line-height: 14px !important;
+    color: var(--t-text-tertiary) !important;
+}
+.repeto-tochka-dash .repeto-expiring-packages__deadline {
+    background: transparent;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--t-text-secondary);
+    letter-spacing: 0;
+    flex-shrink: 0;
+}
+.repeto-tochka-dash .repeto-expiring-packages__deadline::before {
+    display: none;
+}
+.repeto-tochka-dash .repeto-expiring-packages__summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 2px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__main-metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 4px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__main-metric-value {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--t-text-primary);
+}
+.repeto-tochka-dash .repeto-expiring-packages__main-metric--urgent .repeto-expiring-packages__main-metric-value {
+    color: var(--t-error);
+}
+.repeto-tochka-dash .repeto-expiring-packages__main-metric-label {
+    font-size: 12px;
+    color: var(--t-text-secondary);
+    font-weight: 400;
+}
+.repeto-tochka-dash .repeto-expiring-packages__metric--count {
+    background: transparent;
+    padding: 0;
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--t-text-tertiary);
+    font-variant-numeric: tabular-nums;
+}
+.repeto-tochka-dash .repeto-expiring-packages__track {
+    margin-top: 4px;
+}
+
+/* 5. Recent payments — tighter, stricter, bank-like. */
+.repeto-tochka-dash .repeto-recent-payments-card .repeto-card-header {
+    padding: 10px 14px 6px;
+}
+.repeto-tochka-dash .repeto-recent-payments__body {
+    padding: 0;
+}
+/* Amount inline in head (date+method row below student name). */
+
+/* 6. Right rail — denser and more operational. */
+.repeto-tochka-dash .repeto-dashboard-grid__aside {
+    gap: 6px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .g-card,
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-section-card {
+    border-radius: 10px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-header {
+    padding: 8px 12px 2px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-header .g-text {
+    font-size: 11px !important;
+    line-height: 14px !important;
+    font-weight: 600 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em !important;
+    color: var(--t-text-tertiary) !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-body {
+    padding: 0 0 2px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-lesson-row {
+    padding: 6px 12px !important;
+    gap: 8px !important;
+    border-top: 1px solid var(--t-divider) !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-lesson-row .g-text {
+    font-size: 12px !important;
+    line-height: 15px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .g-label {
+    font-size: 10px !important;
+    height: 16px !important;
+    line-height: 16px !important;
+    padding: 0 6px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-day-header {
+    padding: 6px 12px 2px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-day-header--today {
+    padding: 5px 12px;
+}
+/* END DASHBOARD — Micro-polish pass v5 */
+
+/* =====================================================================
+   DASHBOARD — Restore pass (2026-04-23, v6)
+   User feedback: "всё мелко и слиплось". Точка на самом деле крупнее и
+   просторнее, чем Repeto стал после v4/v5. Здесь возвращаем нормальную
+   типографику и спейсинг, перекрывая предыдущие правила.
+
+   Ориентиры из скриншотов Точки:
+   • card padding 20–24px
+   • card header value 22–28/600
+   • body text 14–15
+   • list rows 14px, высота ~48–52px
+   • section titles 14–15/500–600 primary (не uppercase tertiary)
+   • spacing между карточками 12–16px
+   All scoped.
+   ===================================================================== */
+
+/* 0. Базовая типографика — возвращаем Точечные размеры, больше 12px */
+.repeto-tochka-dash {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* 1. Top metric cards — generous, Tochka-sized */
+.repeto-tochka-dash .repeto-stat-cards {
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.repeto-tochka-dash .repeto-stat-card {
+    padding: 16px 18px;
+    gap: 6px;
+    border-radius: 14px;
+}
+.repeto-tochka-dash .repeto-stat-card__head {
+    gap: 10px;
+}
+.repeto-tochka-dash .repeto-stat-card__title {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--t-text-secondary);
+    max-width: none;
+}
+.repeto-tochka-dash .repeto-stat-card__value {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+.repeto-tochka-dash .repeto-stat-card__meta {
+    font-size: 13px;
+    line-height: 18px;
+    padding: 0;
+    background: transparent !important;
+    margin-top: 2px;
+}
+
+/* 2. Task tiles — larger, more breathing room */
+.repeto-tochka-dash .repeto-task-tiles {
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.repeto-tochka-dash .repeto-task-tile {
+    min-height: 104px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    gap: 6px;
+}
+.repeto-tochka-dash .repeto-task-tile__kicker {
+    font-size: 13px;
+    line-height: 18px;
+}
+.repeto-tochka-dash .repeto-task-tile__title {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 500;
+}
+.repeto-tochka-dash .repeto-task-tile__meta {
+    font-size: 13px;
+    line-height: 18px;
+}
+
+/* 3. Insight banner — restore to Tochka offer-card size */
+.repeto-tochka-dash .repeto-insight-banner {
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    gap: 20px;
+    border-radius: 14px;
+}
+.repeto-tochka-dash .repeto-insight-banner__title {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 500;
+}
+.repeto-tochka-dash .repeto-insight-banner__text {
+    font-size: 13px;
+    line-height: 18px;
+}
+.repeto-tochka-dash .repeto-insight-banner__cta {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 13px;
+    border-radius: 10px;
+}
+
+/* 4. Dashboard grid — space between main and aside */
+.repeto-tochka-dash .repeto-dashboard-grid {
+    gap: 16px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__main,
+.repeto-tochka-dash .repeto-dashboard-grid__aside {
+    gap: 14px;
+}
+.repeto-tochka-dash .repeto-two-col {
+    gap: 14px;
+}
+
+/* 5. Cards — unified generous padding */
+.repeto-tochka-dash .g-card,
+.repeto-tochka-dash .repeto-section-card {
+    border-radius: 14px !important;
+}
+.repeto-tochka-dash .repeto-card-header {
+    padding: 18px 20px 10px !important;
+    gap: 10px;
+}
+.repeto-tochka-dash .repeto-card-header .g-text {
+    font-size: 15px !important;
+    line-height: 20px !important;
+    font-weight: 500 !important;
+    color: var(--t-text-primary) !important;
+    text-transform: none !important;
+    letter-spacing: 0.01em !important;
+}
+.repeto-tochka-dash .repeto-card-body {
+    padding: 0 20px 18px !important;
+}
+
+/* 6. Income card — generous, calm accent */
+.repeto-tochka-dash .repeto-income-card .repeto-card-body {
+    padding: 4px 20px 18px !important;
+}
+
+/* 7. Conversion card */
+
+/* 8. Progress tracks — back to 6px, soft purple */
+.repeto-tochka-dash .repeto-progress-track {
+    height: 6px !important;
+    background: var(--t-bg-neutral2) !important;
+    border-radius: 999px !important;
+}
+.repeto-tochka-dash .repeto-progress-fill {
+    background: var(--t-segment-active) !important;
+}
+.repeto-tochka-dash .repeto-expiring-packages__item--urgent .repeto-progress-fill {
+    background: var(--t-segment-cancelled) !important;
+}
+
+/* 9. Expiring packages — generous rhythm */
+.repeto-tochka-dash .repeto-expiring-packages {
+    padding: 4px 20px 18px !important;
+}
+.repeto-tochka-dash .repeto-expiring-packages__item {
+    gap: 10px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 14px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__primary {
+    gap: 2px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__primary .repeto-dashboard-entity-name {
+    font-size: 15px !important;
+    line-height: 20px !important;
+    font-weight: 500 !important;
+    color: var(--t-text-primary) !important;
+}
+.repeto-tochka-dash .repeto-expiring-packages__subject {
+    font-size: 13px !important;
+    line-height: 18px !important;
+    color: var(--t-text-secondary) !important;
+}
+.repeto-tochka-dash .repeto-expiring-packages__deadline {
+    background: transparent;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--t-text-secondary);
+}
+.repeto-tochka-dash .repeto-expiring-packages__summary {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 4px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__main-metric {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+}
+.repeto-tochka-dash .repeto-expiring-packages__main-metric-value {
+    font-size: 26px;
+    line-height: 30px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    color: var(--t-text-primary);
+}
+.repeto-tochka-dash .repeto-expiring-packages__main-metric-label {
+    font-size: 13px;
+    color: var(--t-text-secondary);
+    font-weight: 400;
+}
+.repeto-tochka-dash .repeto-expiring-packages__metric--count {
+    background: transparent;
+    padding: 0;
+    font-size: 13px;
+    color: var(--t-text-secondary);
+}
+.repeto-tochka-dash .repeto-expiring-packages__track {
+    margin-top: 4px;
+}
+
+/* 10. Recent payments — generous list, bank rhythm */
+.repeto-tochka-dash .repeto-recent-payments__body {
+    padding: 0;
+}
+
+/* 11. Status labels — Tochka size (not micro) */
+.repeto-tochka-dash .g-label {
+    font-size: 12px !important;
+    height: 22px !important;
+    line-height: 22px !important;
+    padding: 0 8px !important;
+    border-radius: 6px !important;
+    font-weight: 500 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+}
+.repeto-tochka-dash .g-label_theme_success {
+    background: var(--t-success-soft) !important;
+    color: var(--t-success-ink) !important;
+}
+.repeto-tochka-dash .g-label_theme_normal {
+    background: var(--t-bg-neutral1) !important;
+    color: var(--t-text-secondary) !important;
+}
+
+/* 12. Right rail — operational list-style, NOT micro. Tochka right rail
+      uses 14px text, ~48px rows, section titles 14–15/500 primary. */
+.repeto-tochka-dash .repeto-dashboard-grid__aside {
+    gap: 12px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .g-card,
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-section-card {
+    border-radius: 14px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-header {
+    padding: 16px 18px 10px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-header .g-text {
+    font-size: 15px !important;
+    line-height: 20px !important;
+    font-weight: 500 !important;
+    color: var(--t-text-primary) !important;
+    text-transform: none !important;
+    letter-spacing: 0.01em !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-card-body {
+    padding: 0 0 8px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-lesson-row {
+    padding: 12px 18px !important;
+    gap: 12px !important;
+    border-top: 1px solid var(--t-divider) !important;
+    min-height: 48px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-lesson-row .g-text {
+    font-size: 14px !important;
+    line-height: 18px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .g-label {
+    font-size: 12px !important;
+    height: 22px !important;
+    line-height: 22px !important;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-day-header {
+    padding: 12px 18px 4px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-day-header--today {
+    padding: 8px 18px;
+}
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-day-header__label {
+    font-size: 11px !important;
+    line-height: 14px !important;
+    letter-spacing: 0.06em !important;
+}
+
+/* 13. Aside title «Компания» — primary, 15/500, not uppercase tertiary */
+/* END DASHBOARD — Restore pass v6 */
+
+/* =====================================================================
+   TOCHKA SUMMARY CARD (2026-04-23, v7)
+   Pixel-matched layout of Tochka «Ручной учёт расходов» card.
+   Used for: ConversionRate (.repeto-conversion-card).
+   Scoped to .repeto-tochka-dash.
+   ===================================================================== */
+.repeto-tochka-dash .repeto-tochka-summary-card {
+    background: var(--t-surface) !important;
+    border: 1px solid var(--t-bg-neutral2) !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    padding: 24px 28px 22px !important;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow: hidden;
+}
+
+/* Header: title + subtitle on the left, info icon on the right */
+.repeto-tochka-dash .repeto-tochka-summary-card__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__title {
+    font-size: 18px !important;
+    line-height: 24px !important;
+    font-weight: 500 !important;
+    color: var(--t-text-primary) !important;
+    letter-spacing: 0 !important;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__subtitle {
+    font-size: 14px !important;
+    line-height: 20px !important;
+    font-weight: 400 !important;
+    color: var(--t-text-tertiary) !important;
+    letter-spacing: 0 !important;
+}
+
+/* Hero value row */
+.repeto-tochka-dash .repeto-tochka-summary-card__hero {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 2px;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__hero-value {
+    font-size: 28px;
+    line-height: 32px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--t-text-primary);
+    font-variant-numeric: tabular-nums;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__hero-hint {
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--t-text-tertiary);
+}
+
+/* Thin bar directly under hero */
+.repeto-tochka-dash .repeto-tochka-summary-card__bar {
+    height: 3px;
+    background: var(--t-bg-neutral2);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: -4px 0 4px;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.4s ease;
+}
+
+/* Two-row list: label · value */
+.repeto-tochka-dash .repeto-tochka-summary-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__list-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__list-row dt {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--t-text-primary);
+    margin: 0;
+}
+.repeto-tochka-dash .repeto-tochka-summary-card__list-row dd {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 400;
+    color: var(--t-text-primary);
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+/* Footer: helper + CTA pill */
+
+.repeto-tochka-dash .repeto-tochka-summary-card__loader {
+    padding: 32px 0;
+    display: flex;
+    justify-content: center;
+}
+
+/* Responsive — stack footer on narrow widths */
+@media (max-width: 640px) {
+    .repeto-tochka-dash .repeto-tochka-summary-card {
+        padding: 20px 20px 18px !important;
+    }
+}
+
+/* --- Override previous pass rules that targeted .repeto-conversion-card --- */
+.repeto-tochka-dash .repeto-conversion-card.repeto-tochka-summary-card .repeto-card-header,
+.repeto-tochka-dash .repeto-conversion-card.repeto-tochka-summary-card .repeto-card-body {
+    all: unset;
+}
+/* END TOCHKA SUMMARY CARD v7 */
+
+/* =====================================================================
+   TOCHKA SPEND CARD (2026-04-23, v8)
+   Pixel-matched layout of Tochka «Траты по карте» compact card.
+   Used for: IncomeChart (.repeto-income-card).
+   Scoped to .repeto-tochka-dash.
+   ===================================================================== */
+
+/* Title row: «Доход ›»  +  meta «*5581» style */
+
+/* Month + amount row */
+
+/* Two-color stacked bar */
+
+/* Legend */
+
+/* Override previous v6 rules that targeted .repeto-income-card internals */
+/* END TOCHKA SPEND CARD v8 */
+
+/* =====================================================================
+   TOCHKA INCOMING CARD (2026-04-23, v9)
+   Pixel-matched «Входящие 1 — 23 апреля» bar-chart card.
+   Used for: IncomeChart (.repeto-income-card.repeto-tochka-income).
+   Scoped to .repeto-tochka-dash.
+   ===================================================================== */
+.repeto-tochka-dash .repeto-tochka-income {
+    background: var(--t-surface) !important;
+    border: 1px solid var(--t-bg-neutral2) !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    padding: 20px 22px 16px !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Reset earlier .repeto-income-card internals that no longer exist */
+.repeto-tochka-dash .repeto-income-card.repeto-tochka-income .repeto-card-header,
+.repeto-tochka-dash .repeto-income-card.repeto-tochka-income .repeto-card-body {
+    all: unset;
+}
+
+.repeto-tochka-dash .repeto-tochka-income__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.repeto-tochka-dash .repeto-tochka-income__title {
+    font-size: 15px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--t-text-primary);
+    letter-spacing: -0.005em;
+}
+
+.repeto-tochka-dash .repeto-tochka-income__amount {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 600;
+    color: var(--t-text-primary);
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 2px;
+}
+
+.repeto-tochka-dash .repeto-tochka-income__loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 220px;
+}
+
+/* ---- Chart ---- */
+.repeto-tochka-dash .repeto-tochka-income__chart {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    margin-top: 14px;
+    height: 190px;
+}
+
+.repeto-tochka-dash .repeto-tochka-income__axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 0 2px 18px 0; /* 18px = month-label row */
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--t-text-tertiary);
+    font-variant-numeric: tabular-nums;
+}
+.repeto-tochka-dash .repeto-tochka-income__axis-tick {
+    transform: translateY(-50%);
+}
+.repeto-tochka-dash .repeto-tochka-income__axis-tick:first-child {
+    transform: translateY(-4px);
+}
+.repeto-tochka-dash .repeto-tochka-income__axis-tick:last-child {
+    transform: translateY(50%);
+}
+
+.repeto-tochka-dash .repeto-tochka-income__plot {
+    position: relative;
+    padding-bottom: 18px; /* reserve for month labels */
+}
+.repeto-tochka-dash .repeto-tochka-income__grid {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    border-top: 1px dashed var(--t-divider-soft);
+    pointer-events: none;
+}
+.repeto-tochka-dash .repeto-tochka-income__grid--top {
+    top: 0;
+}
+.repeto-tochka-dash .repeto-tochka-income__grid--mid {
+    top: 50%;
+}
+.repeto-tochka-dash .repeto-tochka-income__grid--bottom {
+    bottom: 18px;
+    border-top-style: solid;
+    border-top-color: var(--t-divider-soft);
+}
+
+.repeto-tochka-dash .repeto-tochka-income__bars {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: end;
+    height: 100%;
+    gap: 3px;
+}
+
+.repeto-tochka-dash .repeto-tochka-income__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    position: relative;
+}
+.repeto-tochka-dash .repeto-tochka-income__pair {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    height: 100%;
+    width: 100%;
+    padding-bottom: 18px; /* align with grid bottom = month-label row */
+}
+.repeto-tochka-dash .repeto-tochka-income__bar {
+    width: 100%;
+    max-width: 22px;
+    min-height: 4px;
+    border-radius: 8px 8px 0 0;
+    display: block;
+    background: var(--t-segment-planned); /* lavender (reference) */
+}
+.repeto-tochka-dash .repeto-tochka-income__col--current .repeto-tochka-income__bar {
+    background: var(--t-segment-current); /* darker indigo-lavender for current month */
+}
+
+.repeto-tochka-dash .repeto-tochka-income__col-label {
+    position: absolute;
+    bottom: 0;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--t-text-tertiary);
+    font-variant-numeric: tabular-nums;
+}
+.repeto-tochka-dash .repeto-tochka-income__col--current .repeto-tochka-income__col-label {
+    color: var(--t-text-primary);
+    font-weight: 500;
+}
+
+@media (max-width: 640px) {
+    .repeto-tochka-dash .repeto-tochka-income {
+        padding: 18px 18px 14px !important;
+    }
+    .repeto-tochka-dash .repeto-tochka-income__amount {
+        font-size: 24px;
+        line-height: 30px;
+    }
+    .repeto-tochka-dash .repeto-tochka-income__bar {
+        max-width: 14px;
+    }
+}
+/* END TOCHKA INCOMING CARD v9 */
+
+/* =====================================================================
+   PROFIT BREAKDOWN CARD (2026-04-23, v10)
+   Tochka «Аналитика по клиентам» segmented layout.
+   Shows: Получено / Запланировано for current month with a single
+   segmented bar and legend list (label · amount · %).
+   Scoped to .repeto-tochka-dash.
+   ===================================================================== */
+.repeto-tochka-dash .repeto-profit-breakdown {
+    background: var(--t-surface) !important;
+    border: 1px solid var(--t-bg-neutral2) !important;
+    border-radius: 20px !important;
+    box-shadow: none !important;
+    padding: 20px 22px 18px !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 14px;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__loader {
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__title {
+    font-size: 16px;
+    line-height: 22px;
+    font-weight: 600;
+    color: var(--t-text-primary);
+    letter-spacing: -0.005em;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__subtitle {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--t-text-secondary);
+}
+
+.repeto-tochka-dash .repeto-profit-breakdown__bar {
+    display: flex;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--t-bg-neutral2);
+    overflow: hidden;
+    margin-top: 2px;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__bar-empty {
+    flex: 1;
+    background: var(--t-bg-neutral2);
+}
+.repeto-tochka-dash .repeto-profit-breakdown__bar-part {
+    height: 100%;
+    min-width: 6px;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__bar-part--received {
+    background: var(--t-segment-major); /* зелёный «Крупные» */
+}
+.repeto-tochka-dash .repeto-profit-breakdown__bar-part--expected {
+    background: var(--t-segment-medium); /* голубой «Средние» */
+}
+
+.repeto-tochka-dash .repeto-profit-breakdown__list {
+    list-style: none;
+    margin: 2px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+    align-items: baseline;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--t-text-primary);
+}
+.repeto-tochka-dash .repeto-profit-breakdown__row-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--t-text-primary);
+    font-weight: 500;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__dot--received {
+    background: var(--t-segment-major);
+}
+.repeto-tochka-dash .repeto-profit-breakdown__dot--expected {
+    background: var(--t-segment-medium);
+}
+.repeto-tochka-dash .repeto-profit-breakdown__row-amount {
+    font-variant-numeric: tabular-nums;
+    color: var(--t-text-primary);
+    font-weight: 500;
+    display: inline-flex;
+    gap: 4px;
+    align-items: baseline;
+}
+
+.repeto-tochka-dash .repeto-profit-breakdown__hint {
+    margin: 4px 0 0;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--t-text-tertiary);
+}
+
+@media (max-width: 640px) {
+    .repeto-tochka-dash .repeto-profit-breakdown {
+        padding: 18px 18px 16px !important;
+    }
+}
+/* END PROFIT BREAKDOWN CARD v10 */
+
+/* =====================================================================
+   DASHBOARD POLISH (2026-04-24, v11)
+   - ConversionRate info popover content
+   - ProfitBreakdown header link alignment
+   - IncomeChart header link alignment
+   ===================================================================== */
+
+/* IncomeChart: chevron link in header */
+.repeto-tochka-dash .repeto-tochka-income__header {
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+/* ProfitBreakdown: rework header into row with link */
+.repeto-tochka-dash .repeto-profit-breakdown__header {
+    flex-direction: row !important;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__titles {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__link {
+    color: var(--t-text-primary) !important;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    transition: background 120ms ease;
+}
+.repeto-tochka-dash .repeto-profit-breakdown__link:hover {
+    background: var(--t-bg-neutral1);
+}
+
+/* ConversionRate: Popover content styling */
+
+/* Make info button a proper clickable affordance */
+/* END DASHBOARD POLISH v11 */
+
+/* =====================================================================
+   DASHBOARD HEADER CHEVRONS (2026-04-24, v12)
+   Unified top-right navigation: black chevron icon button on widget cards.
+   ===================================================================== */
+.repeto-tochka-dash .repeto-card-chevron {
+    color: var(--t-text-primary) !important;
+    text-decoration: none !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: background 120ms ease, color 120ms ease;
+}
+.repeto-tochka-dash .repeto-card-chevron:hover {
+    background: var(--t-bg-neutral1);
+}
+.repeto-tochka-dash .repeto-card-chevron .g-icon {
+    color: var(--t-text-primary);
+}
+
+@media (max-width: 1024px), (max-height: 520px) and (pointer: coarse) {
+    .repeto-tochka-dash .repeto-card-chevron {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+    }
+}
+/* Hide any leftover text-arrow card links still rendered */
+
+/* IncomeChart: compact variant — shorter chart height, tighter spacing */
+.repeto-tochka-dash .repeto-tochka-income {
+    gap: 6px;
+}
+.repeto-tochka-dash .repeto-tochka-income__chart--compact {
+    height: 130px;
+    margin-top: 8px;
+}
+.repeto-tochka-dash .repeto-tochka-income__chart--compact .repeto-tochka-income__bar {
+    max-width: 28px;
+}
+/* END DASHBOARD HEADER CHEVRONS v12 */
+
+/* =====================================================================
+   FINANCE — Consistency pass (2026-04-24, v1)
+   Apply the dashboard Tochka look to the Finance overview page by
+   normalizing card chrome (paddings, borders, typography). Scoped to
+   `.repeto-tochka-finance` (also carries `.repeto-tochka-dash` so stat
+   cards inherit dashboard density automatically).
+   ===================================================================== */
+
+/* Stat cards — already picked up via .repeto-tochka-dash .repeto-stat-card rules.
+   Just tighten grid spacing and make cards link-friendly. */
+.repeto-tochka-finance .repeto-stat-cards {
+    gap: 12px !important;
+    margin-bottom: 12px !important;
+}
+.repeto-tochka-finance a.repeto-stat-card {
+    text-decoration: none;
+    color: inherit;
+    border: none !important;
+    box-shadow: none !important;
+    transition: background-color 0.14s ease;
+}
+.repeto-tochka-finance a.repeto-stat-card:hover {
+    border-color: transparent !important;
+    transform: none !important;
+    background: var(--repeto-widget-hover) !important;
+}
+
+/* Two-column row: unify gap */
+
+/* Common card chrome: smaller radius, softer borders, white surface */
+.repeto-tochka-finance .repeto-income-students-card,
+.repeto-tochka-finance .repeto-balance-table-card {
+    border-color: var(--t-divider) !important;
+    background: var(--t-surface) !important;
+    border-radius: 12px !important;
+    margin-top: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Card headers: neutralize inline padding/border with unified system */
+.repeto-tochka-finance .repeto-income-students-card > div:first-child,
+.repeto-tochka-finance .repeto-balance-table-card > div:first-child {
+    padding: 12px 16px !important;
+    border-bottom-color: var(--t-divider) !important;
+}
+.repeto-tochka-finance .repeto-balance-table-card > div:first-child .g-text_variant_subheader-2 {
+    font-size: 14px !important;
+    line-height: 18px !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.005em;
+}
+
+/* Replace bright brand "Все →" link with neutral chevron-like style */
+.repeto-tochka-finance .repeto-balance-table-card .g-text_color_brand,
+.repeto-tochka-finance .repeto-income-students-card .g-text_color_brand {
+    color: var(--t-text-secondary) !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+}
+.repeto-tochka-finance .repeto-balance-table-card a,
+.repeto-tochka-finance .repeto-income-students-card a {
+    text-decoration: none !important;
+}
+
+/* Balance table: tighter rows, neutral dividers, quieter numbers */
+.repeto-tochka-finance .repeto-balance-table thead th {
+    padding: 8px 16px !important;
+    font-size: 11px !important;
+    font-weight: 500 !important;
+    color: var(--t-text-tertiary) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 1px solid var(--t-divider) !important;
+}
+.repeto-tochka-finance .repeto-balance-table tbody tr {
+    border-bottom-color: var(--t-divider) !important;
+}
+.repeto-tochka-finance .repeto-balance-table tbody td {
+    padding: 10px 16px !important;
+    font-size: 13px !important;
+}
+.repeto-tochka-finance .repeto-balance-table tbody td .g-text_variant_body-1 {
+    font-size: 13px !important;
+    line-height: 16px !important;
+}
+.repeto-tochka-finance .repeto-balance-table tbody td .g-text_variant_caption-2 {
+    font-size: 11px !important;
+    line-height: 14px !important;
+}
+
+/* Period summary metrics: align with Tochka card density */
+
+/* Income by students: quieter progress bars */
+.repeto-tochka-finance .repeto-income-students-card .g-text_variant_subheader-2 + * {
+    color: var(--t-text-secondary);
+}
+
+/* PillTabs inside finance cards: neutral active background to match dash */
+
+/* END FINANCE — Consistency pass v1 */
+
+
+
+/* =====================================================================
+   FINANCE — Tochka alignment pass v2 (2026-04-24)
+   Matches the refactored JSX that now reuses
+   `.repeto-card-header` / `.repeto-card-body` / `.repeto-card-chevron`
+   and a 2-col dashboard grid (`.repeto-two-col`).
+   Scope keeps everything inside `.repeto-tochka-dash .repeto-tochka-finance`
+   so the Dashboard itself stays unchanged.
+   ===================================================================== */
+.repeto-tochka-dash.repeto-tochka-finance,
+.repeto-tochka-dash .repeto-tochka-finance {
+    display: flex;
+    flex-direction: column;
+    gap: var(--t-gap, 12px);
+}
+
+/* Vertical rhythm is controlled by container gap; avoid doubled spacing. */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-stat-cards {
+    margin-bottom: 0 !important;
+}
+
+/* Keep the pair as two equal-height widgets on desktop. */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-two-col {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+    align-items: stretch;
+    margin: 0;
+}
+
+/* Shared Finance cards: flat outlined surface (radius/borders aligned with Dashboard) */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-students-card,
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card,
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table-card {
+    background: var(--t-surface) !important;
+    border: none !important;
+    border-radius: var(--t-radius, 14px) !important;
+    box-shadow: none !important;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* Ensure the flex-children cards expand to the full column height */
+.repeto-tochka-dash .repeto-two-col > .repeto-income-students-card,
+.repeto-tochka-dash .repeto-two-col > .repeto-finance-summary-card {
+    align-self: stretch;
+    height: 100%;
+    margin: 0;
+}
+
+/* Discrete month summary should keep natural height like top stat cards. */
+.repeto-tochka-dash .repeto-two-col > .repeto-finance-summary-card--discrete {
+    align-self: flex-start;
+    height: auto;
+}
+
+/* Disable legacy sticky behavior inherited from old finance layout. */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-students-card {
+    position: static;
+    top: auto;
+}
+
+/* --------- Income by students --------- */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-students-card__state {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+}
+
+/* --------- Period summary (4 discrete month widgets) --------- */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card--discrete {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card__header {
+    padding: 0 !important;
+    min-height: 0;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card--discrete .repeto-finance-summary-card__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    padding: 0 !important;
+    align-content: start;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card--discrete .repeto-finance-summary-card__metric,
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card--discrete .repeto-finance-summary-card__metric:nth-child(-n+2),
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card--discrete .repeto-finance-summary-card__metric:nth-child(2n+1) {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border: none;
+    border-radius: var(--t-radius, 14px);
+    background: var(--t-surface);
+    box-shadow: none;
+    transition: background-color 0.14s ease;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card--discrete .repeto-finance-summary-card__metric:hover {
+    border-color: transparent;
+    background: var(--repeto-widget-hover);
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card__metric-label {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 400;
+    color: var(--t-text-secondary);
+    letter-spacing: 0.01em;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card__metric-value {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 30px;
+    color: var(--t-text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.005em;
+}
+
+/* --------- Finance monthly segment chart --------- */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments {
+    display: flex;
+    min-width: 0;
+    min-height: 164px;
+    background: var(--t-surface);
+    border: var(--t-border, 1px solid var(--t-bg-neutral2));
+    border-radius: var(--t-radius, 14px);
+    padding: 10px;
+    gap: 1px;
+    overflow: hidden;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item {
+    min-width: 0;
+    padding: 0;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 0;
+    background: var(--t-surface);
+    border-radius: 10px;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__meta {
+    display: flex;
+    align-items: flex-end;
+    align-self: flex-end;
+    gap: 6px;
+    padding: 0;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__marker {
+    width: 3px;
+    height: 22px;
+    border-radius: 999px;
+    background: var(--segment-marker, var(--t-segment-marker));
+    flex: 0 0 3px;
+    margin: 0;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__meta-text {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    align-self: flex-end;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__name {
+    font-size: 12px;
+    line-height: 15px;
+    font-weight: 500;
+    color: var(--t-text-primary);
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-height: 0;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__sum {
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--t-text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    margin-bottom: 0;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__bar {
+    margin-top: 0;
+    height: 70px;
+    border-radius: 0 10px 10px 0;
+}
+
+/* --------- Balance table --------- */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table-card__body {
+    padding: 0 !important;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table-card__state {
+    padding: 28px 16px;
+    text-align: center;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__th {
+    padding: 10px 16px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    color: var(--t-text-secondary) !important;
+    text-align: right;
+    background: transparent !important;
+    border-bottom: 1px solid var(--t-divider) !important;
+    text-transform: none;
+    letter-spacing: 0;
+    white-space: nowrap;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__th--left {
+    text-align: left;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__row {
+    cursor: pointer;
+    transition: background 120ms ease;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__row:hover {
+    background: var(--t-bg-neutral1);
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__td {
+    padding: 12px 16px !important;
+    font-size: 14px !important;
+    color: var(--t-text-primary) !important;
+    border-top: 1px solid var(--t-divider);
+    vertical-align: middle;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__row:first-child .repeto-balance-table__td {
+    border-top: none;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__td--num {
+    text-align: right;
+    white-space: nowrap;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__td--name {
+    min-width: 0;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t-text-primary);
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__subject {
+    font-size: 12px;
+    color: var(--t-text-secondary);
+    margin-top: 2px;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__debt {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__debt--owed {
+    color: var(--t-debt-owed);
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__debt--credit {
+    color: var(--t-debt-credit);
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table__debt--none {
+    color: var(--t-text-tertiary, var(--t-text-subtle));
+    font-weight: 500;
+}
+
+/* Override v1 inline-padding rules so the new clean header/body take over */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-students-card > div:first-child,
+.repeto-tochka-dash .repeto-tochka-finance .repeto-balance-table-card > div:first-child,
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card:not(.repeto-finance-summary-card--discrete) > div:first-child {
+    padding: 14px 16px !important;
+    border-bottom: 1px solid var(--t-divider) !important;
+}
+
+@media (max-width: 960px) {
+    .repeto-tochka-dash .repeto-tochka-finance .repeto-two-col {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .repeto-tochka-dash .repeto-two-col > .repeto-income-students-card,
+    .repeto-tochka-dash .repeto-two-col > .repeto-finance-summary-card {
+        height: auto;
+    }
+    .repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card--discrete .repeto-finance-summary-card__grid {
+        gap: 8px;
+    }
+}
+
+@media (max-width: 640px) {
+    .repeto-tochka-dash .repeto-tochka-finance .repeto-finance-summary-card--discrete .repeto-finance-summary-card__grid {
+        grid-template-columns: 1fr;
+    }
+    .repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        min-height: 0;
+        gap: 4px;
+        padding: 8px;
+    }
+}
+
+/* END FINANCE — Tochka alignment pass v2 */
+
+/* =====================================================================
+   FINANCE — Income-by-students stacked bar chart (2026-04-24)
+   Replaces the list with a 3-month stacked bar chart.
+   Scope: .repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart-card
+   ===================================================================== */
+
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart-card {
+    position: relative;
+    overflow: hidden;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__total {
+    font-size: 22px;
+    line-height: 28px;
+    font-weight: 600;
+    color: var(--t-text-primary);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+}
+
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__body {
+    padding: 18px 20px 6px !important;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 16px;
+    min-height: 260px;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__columns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: end;
+    height: 100%;
+    min-height: 200px;
+    margin-top: auto;
+    position: relative;
+    isolation: isolate;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__links {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    height: 100%;
+    min-width: 0;
+    position: relative;
+    z-index: 2;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__col-total {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--t-text-primary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__bar-wrap {
+    flex: 1;
+    width: 100%;
+    max-width: 72px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__bar {
+    width: 100%;
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 2px;
+    border-radius: 10px;
+    overflow: hidden;
+    min-height: 4px;
+    background: transparent;
+    transition: transform 160ms ease;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__bar--placeholder {
+    background: var(--t-surface-ghost);
+    border: 1px solid var(--t-divider-soft);
+    padding: 2px;
+    gap: 2px;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__seg {
+    all: unset;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 6px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: filter 140ms ease, transform 140ms ease;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__seg-placeholder {
+    display: block;
+    width: 100%;
+    border-radius: 4px;
+    background: var(--t-surface-ghost-strong);
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__seg:hover {
+    filter: brightness(1.05) saturate(1.05);
+    transform: translateX(-1px);
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__seg:focus-visible {
+    outline: 2px solid var(--t-brand);
+    outline-offset: 2px;
+}
+.repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__col-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--t-text-secondary);
+    letter-spacing: -0.005em;
+}
+
+/* Tooltip — floats near cursor */
+.repeto-income-chart__tooltip {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    background: var(--t-text-primary, rgba(18, 22, 30, 0.96));
+    color: var(--t-surface, #f6f8fb);
+    padding: 8px 10px;
+    border-radius: 8px;
+    box-shadow: var(--t-tooltip-shadow, 0 10px 24px rgba(15, 23, 42, 0.28));
+    font-size: 12px;
+    line-height: 16px;
+    max-width: 240px;
+}
+.repeto-income-chart__tooltip-name {
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 16px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.repeto-income-chart__tooltip-amount {
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    color: var(--t-tooltip-muted, rgba(246, 248, 251, 0.84));
+}
+.repeto-income-chart__tooltip-month {
+    color: var(--t-text-subtle, rgba(246, 248, 251, 0.7));
+}
+
+@media (max-width: 720px) {
+    .repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__columns {
+        gap: 12px;
+    }
+    .repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__bar-wrap {
+        max-width: 56px;
+    }
+    .repeto-tochka-dash .repeto-tochka-finance .repeto-income-chart__col-total {
+        font-size: 12px;
+    }
+}
+
+/* END FINANCE — Income chart */
+
+/* =====================================================================
+   DASHBOARD — Week load widget (2026-04-24)
+   Visualises weekly load for the current month: filled dots = booked,
+   empty dots = working-hour slots with no lesson.
+   Scope: .repeto-tochka-dash .repeto-week-load-card
+   ===================================================================== */
+
+.repeto-tochka-dash .repeto-week-load-card {
+    background: var(--t-surface) !important;
+    border: 1px solid var(--t-bg-neutral2) !important;
+    border-radius: var(--t-radius, 14px) !important;
+    box-shadow: none !important;
+}
+.repeto-tochka-dash .repeto-week-load__title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+.repeto-tochka-dash .repeto-week-load__state {
+    padding: 32px 20px !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    min-height: 180px;
+    justify-content: center;
+}
+
+.repeto-tochka-dash .repeto-week-load__body {
+    padding: 14px 18px 18px !important;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 18px;
+    align-items: stretch;
+}
+
+.repeto-tochka-dash .repeto-week-load__aside {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    justify-content: space-between;
+}
+
+.repeto-tochka-dash .repeto-week-load__legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.repeto-tochka-dash .repeto-week-load__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--t-text-primary);
+}
+
+.repeto-tochka-dash .repeto-week-load__summary {
+    background: var(--t-bg-neutral1);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.repeto-tochka-dash .repeto-week-load__summary-value {
+    font-size: 20px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--t-text-primary);
+    font-variant-numeric: tabular-nums;
+}
+.repeto-tochka-dash .repeto-week-load__summary-label {
+    font-size: 12px;
+    color: var(--t-text-secondary);
+}
+
+.repeto-tochka-dash .repeto-week-load__cta {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--t-surface);
+    background: linear-gradient(135deg, var(--t-brand) 0%, var(--t-brand-deep) 100%);
+    cursor: pointer;
+    transition: filter 140ms ease, transform 140ms ease;
+    text-align: center;
+}
+.repeto-tochka-dash .repeto-week-load__cta:hover {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+}
+.repeto-tochka-dash .repeto-week-load__cta--sm {
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.repeto-tochka-dash .repeto-week-load__matrix-wrap {
+    min-width: 0;
+    overflow: hidden;
+    min-height: 96px;
+    height: 100%;
+    display: flex;
+}
+
+.repeto-tochka-dash .repeto-week-load__matrix {
+    display: grid;
+    gap: var(--repeto-col-gap, 2px);
+    min-height: 88px;
+    height: 100%;
+    width: 100%;
+    align-content: stretch;
+}
+
+.repeto-tochka-dash .repeto-week-load__day {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    align-items: stretch;
+    justify-items: center;
+    gap: 4px;
+    min-width: 0;
+    height: 100%;
+    padding: 1px;
+}
+
+.repeto-tochka-dash .repeto-week-load__day--side {
+    opacity: 0.62;
+}
+
+.repeto-tochka-dash .repeto-week-load__dots {
+    display: grid;
+    grid-template-rows: repeat(var(--repeto-dot-rows, 6), minmax(0, 1fr));
+    gap: var(--repeto-row-gap, 2px);
+    width: 100%;
+    height: 100%;
+    align-content: stretch;
+    align-self: stretch;
+}
+
+.repeto-tochka-dash .repeto-week-load__dot {
+    width: 100%;
+    height: 100%;
+    min-height: var(--repeto-dot-size, 8px);
+    border-radius: 2px;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.repeto-tochka-dash .repeto-week-load__dot-cell {
+    cursor: pointer;
+    transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.repeto-tochka-dash .repeto-week-load__dot-cell:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 0 1px var(--t-brand-outline);
+    filter: brightness(1.02);
+}
+
+.repeto-tochka-dash .repeto-week-load__dot-cell.repeto-week-load__dot--off:hover {
+    box-shadow: 0 0 0 1px var(--t-outline-muted);
+}
+.repeto-tochka-dash .repeto-week-load__dot--booked {
+    background: var(--t-brand);
+}
+.repeto-tochka-dash .repeto-week-load__dot--free {
+    background: var(--t-brand-ghost);
+}
+.repeto-tochka-dash .repeto-week-load__dot--off {
+    background: var(--t-surface-ghost-strong);
+    border: 1px solid var(--t-line-ghost);
+}
+
+.repeto-tochka-dash .repeto-week-load__tick {
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--t-text-secondary);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    min-height: 12px;
+}
+
+.repeto-tochka-dash .repeto-week-load__legend .repeto-week-load__dot {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    outline: none;
+    border-radius: 3px;
+}
+
+@media (max-width: 860px) {
+    .repeto-tochka-dash .repeto-week-load__body {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+    .repeto-tochka-dash .repeto-week-load__aside {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .repeto-tochka-dash .repeto-week-load__legend {
+        flex-direction: row;
+        gap: 14px;
+    }
+    .repeto-tochka-dash .repeto-week-load__cta {
+        width: 100%;
+    }
+    .repeto-tochka-dash .repeto-week-load__matrix {
+        gap: 1px;
+    }
+    .repeto-tochka-dash .repeto-week-load__dot {
+        min-height: var(--repeto-dot-size, 6px);
+    }
+    .repeto-tochka-dash .repeto-week-load__tick {
+        font-size: 9px;
+    }
+}
+
+/* END DASHBOARD — Week load widget */
+
+/* =====================================================================
+   DASHBOARD — Responsive hardening pass (2026-04-24)
+   Stabilizes tablet/mobile layout for PWA to avoid block sticking,
+   overlap, and horizontal overflow caused by historical overrides.
+   ===================================================================== */
+
+.repeto-tochka-dash .repeto-dashboard-grid,
+.repeto-tochka-dash .repeto-dashboard-grid > *,
+.repeto-tochka-dash .repeto-dashboard-grid__main > *,
+.repeto-tochka-dash .repeto-dashboard-grid__aside > *,
+.repeto-tochka-dash .repeto-two-col > * {
+    min-width: 0;
+}
+
+.repeto-tochka-dash .repeto-platform-access-alert {
+    min-width: 0;
+}
+
+@media (max-width: 1200px) {
+    .repeto-tochka-dash .repeto-dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .repeto-tochka-dash .repeto-dashboard-grid__main,
+    .repeto-tochka-dash .repeto-dashboard-grid__aside,
+    .repeto-tochka-dash .repeto-two-col {
+        gap: 12px;
+    }
+
+    .repeto-tochka-dash .repeto-stat-cards,
+    .repeto-tochka-dash .repeto-task-tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .repeto-tochka-dash .repeto-two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .repeto-tochka-dash .repeto-platform-access-alert {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+    }
+
+    .repeto-tochka-dash .repeto-platform-access-alert__button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 960px) {
+    .repeto-tochka-dash {
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    }
+
+    .repeto-tochka-dash .repeto-stat-cards,
+    .repeto-tochka-dash .repeto-task-tiles {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .repeto-tochka-dash .repeto-task-tile {
+        min-height: 0;
+    }
+
+    .repeto-tochka-dash .repeto-insight-banner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .repeto-tochka-dash .repeto-insight-banner__content {
+        padding-right: 0;
+    }
+
+    .repeto-tochka-dash .repeto-insight-banner__cta {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .repeto-tochka-dash .repeto-card-header {
+        padding: 14px 14px 8px !important;
+        gap: 8px;
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .repeto-tochka-dash .repeto-card-body {
+        padding: 0 14px 14px !important;
+    }
+
+    .repeto-tochka-dash .repeto-week-load__body {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 12px 14px 14px !important;
+    }
+
+    .repeto-tochka-dash .repeto-week-load__aside {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: stretch;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .repeto-tochka-dash .repeto-week-load__legend {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px 12px;
+    }
+
+    .repeto-tochka-dash .repeto-week-load__summary,
+    .repeto-tochka-dash .repeto-week-load__cta {
+        width: 100%;
+    }
+
+    .repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 8px 10px;
+        align-items: start;
+    }
+
+    .repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__copy {
+        min-width: 0;
+    }
+
+    .repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__title,
+    .repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__subtitle,
+    .repeto-tochka-dash .repeto-recent-payments-ops__balance {
+        overflow-wrap: anywhere;
+    }
+
+    .repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row__amount {
+        grid-column: 1 / -1;
+        justify-self: end;
+        margin-top: 2px;
+    }
+}
+
+@media (max-width: 720px) {
+    .repeto-tochka-dash .repeto-task-tile,
+    .repeto-tochka-dash .repeto-stat-card {
+        padding: 12px 12px;
+    }
+
+    .repeto-tochka-dash .repeto-week-load__legend {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .repeto-tochka-dash .repeto-week-load__tick {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 768px) {
+    /* Force mobile bottom-nav to horizontal flex layout in production bundle. */
+    .repeto-mobile-nav {
+        display: flex !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: none;
+    }
+
+    .repeto-mobile-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .repeto-mobile-nav__item {
+        min-width: 0 !important;
+        flex: 1 1 0 !important;
+    }
+}

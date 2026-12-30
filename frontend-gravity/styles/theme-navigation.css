@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Navigation Theme Layer (loaded last)
+   Single source of truth for active sidebar states across light/dark themes.
+   ========================================================================== */
+
+:where(
+    .repeto-sidebar__item--active,
+    .repeto-sidebar--flat .repeto-sidebar__item--main.repeto-sidebar__item--active,
+    .repeto-sidebar--flat.repeto-sidebar--rail .repeto-sidebar__item--main.repeto-sidebar__item--active,
+    .repeto-context-sidebar__item--active
+) {
+    background: transparent !important;
+    color: var(--repeto-nav-active-text) !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+}
+
+:where(
+    .repeto-sidebar__item--active:hover,
+    .repeto-sidebar--flat .repeto-sidebar__item--main.repeto-sidebar__item--active:hover,
+    .repeto-sidebar--flat.repeto-sidebar--rail .repeto-sidebar__item--main.repeto-sidebar__item--active:hover,
+    .repeto-context-sidebar__item--active:hover
+) {
+    background: transparent !important;
+    color: var(--repeto-nav-active-text) !important;
+}
+
+:where(
+    .repeto-sidebar--flat .repeto-sidebar__section--navigation .repeto-sidebar__item--main:hover,
+    .repeto-sidebar--flat.repeto-sidebar--rail .repeto-sidebar__section--navigation .repeto-sidebar__item--main:hover,
+    .repeto-context-sidebar__item:hover
+) {
+    background: transparent !important;
+}
+
+:where(
+    .repeto-sidebar__item--active .repeto-sidebar__item-text,
+    .repeto-sidebar__item--active .repeto-sidebar__item-rail-label,
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-text,
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-icon
+) {
+    color: var(--repeto-nav-active-text) !important;
+}
+
+:where(
+    .repeto-sidebar__item--active .repeto-sidebar__item-icon .g-icon,
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-icon .g-icon,
+    .repeto-sidebar__item--active .repeto-sidebar-icon__glyph .g-icon,
+    .repeto-context-sidebar__item--active .repeto-sidebar-icon__glyph .g-icon
+) {
+    color: var(--repeto-nav-active-icon) !important;
+}
+
+/* Section sub-navigation rule: active subsection/tab is always brand-blue. */
+:where(
+    .repeto-context-sidebar__item--active,
+    .repeto-context-sidebar__item--active:hover,
+    .page-overlay__nav-item--active,
+    .page-overlay__nav-item--active:hover
+) {
+    color: var(--accent) !important;
+}
+
+:where(
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-text,
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-icon,
+    .page-overlay__nav-item--active .page-overlay__nav-item-icon
+) {
+    color: var(--accent) !important;
+}
+
+:where(
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-icon .g-icon,
+    .repeto-context-sidebar__item--active .repeto-sidebar-icon__glyph .g-icon,
+    .page-overlay__nav-item--active .repeto-sidebar-icon__glyph .g-icon
+) {
+    color: var(--accent) !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) :where(
+    .repeto-context-sidebar__item--active,
+    .repeto-context-sidebar__item--active:hover,
+    .page-overlay__nav-item--active,
+    .page-overlay__nav-item--active:hover
+) {
+    color: var(--repeto-nav-active-text) !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) :where(
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-text,
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-icon,
+    .page-overlay__nav-item--active .page-overlay__nav-item-icon,
+    .page-overlay__nav-item--active .repeto-sidebar-icon__glyph .g-icon
+) {
+    color: var(--repeto-nav-active-icon) !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) :where(
+    .repeto-context-sidebar__item--active .repeto-context-sidebar__item-icon .g-icon,
+    .repeto-context-sidebar__item--active .repeto-sidebar-icon__glyph .g-icon,
+    .page-overlay__nav-item--active .repeto-sidebar-icon__glyph .g-icon
+) {
+    color: var(--repeto-nav-active-icon) !important;
+}

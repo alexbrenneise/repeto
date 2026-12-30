@@ -1,0 +1,601 @@
+/* ==========================================================================
+   Theme Components Layer
+   Shared component rules centralized here to avoid scattered override edits.
+   ========================================================================== */
+
+/* Widget/card chrome: borderless + very subtle hover */
+:where(
+    .g-card,
+    .repeto-section-card,
+    .repeto-soft-card,
+    .repeto-week-load-card,
+    .repeto-finance-summary-card,
+    .repeto-balance-table-card,
+    .repeto-income-card,
+    .repeto-conversion-card,
+    .repeto-expiring-packages-card,
+    .repeto-recent-payments-card,
+    .repeto-debts-card,
+    .repeto-week-schedule-card,
+    .repeto-today-schedule-card,
+    .repeto-schedule-calendar-card,
+    .repeto-availability-card
+) {
+    border: none !important;
+    box-shadow: none !important;
+}
+
+:where(
+    .g-card:hover:not(.repeto-settings-section-card),
+    .repeto-section-card:hover,
+    .repeto-soft-card:hover,
+    .repeto-week-load-card:hover,
+    .repeto-finance-summary-card:hover,
+    .repeto-balance-table-card:hover,
+    .repeto-income-card:hover,
+    .repeto-conversion-card:hover,
+    .repeto-expiring-packages-card:hover,
+    .repeto-recent-payments-card:hover,
+    .repeto-debts-card:hover,
+    .repeto-week-schedule-card:hover,
+    .repeto-today-schedule-card:hover,
+    .repeto-schedule-calendar-card:hover,
+    .repeto-availability-card:hover
+) {
+    background: var(--repeto-widget-hover) !important;
+    border-color: transparent !important;
+}
+
+/* Stronger dashboard-specific overrides to beat legacy high-specificity rules. */
+.repeto-tochka-dash .g-card,
+.repeto-tochka-dash .repeto-section-card,
+.repeto-tochka-dash .repeto-soft-card,
+.repeto-tochka-dash .repeto-stat-card,
+.repeto-tochka-dash .repeto-task-tile {
+    border: none !important;
+    box-shadow: none !important;
+    background: var(--repeto-surface-elevated) !important;
+    transition: background-color 0.14s ease !important;
+}
+
+.repeto-tochka-dash .g-card:hover,
+.repeto-tochka-dash .repeto-section-card:hover,
+.repeto-tochka-dash .repeto-soft-card:hover,
+.repeto-tochka-dash .repeto-stat-card:hover,
+.repeto-tochka-dash .repeto-task-tile:hover {
+    border-color: transparent !important;
+    background: var(--repeto-widget-hover) !important;
+}
+
+.repeto-settings-content :is(.g-card, .repeto-settings-section-card, .repeto-settings-widget-card),
+.repeto-settings-content :is(.g-card, .repeto-settings-section-card, .repeto-settings-widget-card):hover,
+.repeto-settings-content :is(.g-card, .repeto-settings-section-card, .repeto-settings-widget-card):focus-within,
+.page-overlay__content .repeto-settings-section-card:hover,
+.page-overlay__content .repeto-settings-widget-card:hover {
+    background: transparent !important;
+    border-color: var(--repeto-line-subtle) !important;
+    box-shadow: none !important;
+    transform: none !important;
+    transition: none !important;
+}
+
+/* Dashboard widget internals: remove decorative separators/dividers */
+.repeto-tochka-dash .repeto-week-lesson-row {
+    border-top: none !important;
+}
+
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-lesson-row {
+    border-top: none !important;
+}
+
+.repeto-tochka-dash .repeto-week-day-header {
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-day-header,
+.repeto-tochka-dash .repeto-dashboard-grid__aside .repeto-week-day-header--today {
+    border-top: none !important;
+    border-bottom: none !important;
+}
+
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row + .repeto-portal-balance-operation-row {
+    border-top: none !important;
+}
+
+.repeto-tochka-dash .repeto-card-header {
+    border-bottom: none !important;
+}
+
+.repeto-tochka-dash .repeto-week-lesson-row:hover,
+.repeto-tochka-dash .repeto-recent-payments-ops .repeto-portal-balance-operation-row:hover {
+    background: var(--repeto-widget-hover) !important;
+}
+
+.repeto-tochka-dash .repeto-card-body > hr,
+.repeto-tochka-dash .repeto-dashboard-grid__aside hr {
+    display: none !important;
+}
+
+/* Schedule card surfaces */
+.repeto-calendar-header {
+    background: var(--repeto-surface-muted-soft);
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-calendar-header {
+    background: var(--surface-subtle);
+}
+
+.repeto-availability-card__body {
+    border-top: none !important;
+}
+
+/* Working hours widget: white surface + readable text in both themes */
+.repeto-availability-card {
+    background: #ffffff !important;
+    --g-color-text-primary: #1f2937;
+    --g-color-text-secondary: #6b7280;
+    --g-color-text-hint: #6b7280;
+    --g-color-line-generic: rgba(31, 41, 55, 0.14);
+}
+
+.repeto-availability-card__header,
+.repeto-availability-card__body {
+    background: #ffffff !important;
+}
+
+/* Context sidebar collapse: avoid squeeze/wrap during animation */
+.repeto-context-sidebar {
+    transition: opacity 0.14s ease, transform 0.16s ease !important;
+    will-change: opacity, transform;
+}
+
+.repeto-context-sidebar__inner {
+    width: var(--repeto-shell-context-sidebar-width);
+    min-width: var(--repeto-shell-context-sidebar-width);
+    max-width: var(--repeto-shell-context-sidebar-width);
+    overflow-x: hidden;
+    scrollbar-gutter: stable;
+}
+
+.repeto-context-sidebar__item,
+.repeto-context-sidebar__item-text {
+    white-space: nowrap;
+}
+
+.repeto-context-sidebar__item-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.repeto-context-sidebar--collapsed {
+    width: var(--repeto-shell-context-sidebar-width) !important;
+    opacity: 0;
+    transform: translateX(-10px);
+    visibility: hidden;
+    pointer-events: none;
+}
+
+/* Dashboard tasks: adaptive count, mobile stack, and restored lavender color. */
+.repeto-tochka-dash .repeto-task-tiles[data-count="1"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.repeto-tochka-dash .repeto-task-tiles[data-count="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.repeto-tochka-dash .repeto-task-tiles[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.repeto-tochka-dash .repeto-task-panel .repeto-task-tile,
+.repeto-tochka-dash .repeto-task-stack__card,
+.repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile {
+    background: #D4E8F7 !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.repeto-tochka-dash .repeto-task-panel .repeto-task-tile:hover,
+.repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile:hover {
+    background: #C6DEF3 !important;
+}
+
+.repeto-tochka-dash .repeto-task-panel .repeto-task-tile__kicker,
+.repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile__kicker {
+    color: #4F6D89 !important;
+}
+
+.repeto-tochka-dash .repeto-task-panel .repeto-task-tile__title,
+.repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile__title {
+    color: #181521 !important;
+}
+
+.repeto-tochka-dash .repeto-task-panel .repeto-task-tile__meta,
+.repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile__meta {
+    color: #44637F !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-panel .repeto-task-tile,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-stack__card,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile {
+    background: #1F3346 !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-panel .repeto-task-tile:hover,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile:hover {
+    background: #27415A !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-panel .repeto-task-tile--urgent,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile--urgent {
+    background: #2F4F70 !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-panel .repeto-task-tile--urgent:hover,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile--urgent:hover {
+    background: #365D84 !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-panel .repeto-task-tile__kicker,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile__kicker {
+    color: #9FB9D3 !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-panel .repeto-task-tile__title,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile__title {
+    color: #EAF3FB !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-panel .repeto-task-tile__meta,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-task-mobile-modal .repeto-task-tile__meta {
+    color: #AFC5DD !important;
+}
+
+.repeto-task-stack {
+    display: none;
+}
+
+@media (max-width: 768px), (max-height: 520px) and (pointer: coarse) {
+    .repeto-tochka-dash .repeto-task-tiles {
+        display: none !important;
+    }
+
+    .repeto-tochka-dash .repeto-task-panel {
+        margin-bottom: 14px;
+    }
+
+    .repeto-task-stack {
+        position: relative;
+        display: block;
+        width: 100%;
+        min-height: 102px;
+        padding: 0 0 12px;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+    }
+
+    .repeto-task-stack[data-count="1"] {
+        padding-bottom: 0;
+    }
+
+    .repeto-task-stack__layer {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        height: 72px;
+        border-radius: 14px;
+        background: #C5DCF0;
+        pointer-events: none;
+    }
+
+    .repeto-task-stack__layer--second {
+        bottom: 4px;
+        transform: translateY(8px);
+    }
+
+    .repeto-task-stack__layer--third {
+        left: 24px;
+        right: 24px;
+        bottom: 0;
+        background: #B7D2EA;
+        transform: translateY(14px);
+    }
+
+    :where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-task-stack__layer {
+        background: #27405A;
+    }
+
+    :where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-task-stack__layer--third {
+        background: #20354A;
+    }
+
+    .repeto-task-stack__card {
+        position: relative;
+        z-index: 1;
+        min-height: 92px;
+        padding: 14px 16px;
+        border-radius: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .repeto-task-mobile-modal {
+        position: fixed;
+        inset: 0;
+        z-index: 240;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: max(22px, env(safe-area-inset-top)) 16px 16px;
+    }
+
+    .repeto-task-mobile-modal__backdrop {
+        position: fixed;
+        inset: 0;
+        border: 0;
+        padding: 0;
+        background: rgba(18, 20, 27, 0.64);
+        backdrop-filter: blur(6px);
+    }
+
+    .repeto-task-mobile-modal__panel {
+        position: relative;
+        z-index: 1;
+        width: min(392px, 100%);
+        max-height: min(720px, calc(100dvh - 36px));
+        overflow-y: auto;
+        border-radius: 18px;
+        background: var(--repeto-surface-elevated, #fff);
+        padding: 16px;
+        box-shadow: none;
+    }
+
+    .repeto-task-mobile-modal__head {
+        min-height: 36px;
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) 36px;
+        align-items: center;
+        margin-bottom: 16px;
+    }
+
+    .repeto-task-mobile-modal__title {
+        grid-column: 2;
+        margin: 0;
+        text-align: center;
+        font-size: 16px;
+        line-height: 22px;
+        font-weight: 600;
+        color: var(--g-color-text-primary);
+    }
+
+    .repeto-task-mobile-modal__close {
+        grid-column: 3;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 12px;
+        background: transparent;
+        color: var(--g-color-text-primary);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .repeto-task-mobile-modal__list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .repeto-task-mobile-modal .repeto-task-tile {
+        min-height: 96px;
+    }
+}
+
+/* Schedule surfaces. */
+.repeto-calendar-header {
+    background: #ffffff !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-calendar-header {
+    background: var(--surface-subtle, #312b35) !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-availability-card,
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-availability-card__body {
+    background: var(--surface-card, #2a252c) !important;
+    --g-color-text-primary: var(--text-primary, #f4effa);
+    --g-color-text-secondary: var(--text-secondary, #b9afca);
+    --g-color-text-hint: var(--text-tertiary, #9d90b2);
+    --g-color-line-generic: rgba(255, 255, 255, 0.12);
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-availability-card__header {
+    background: var(--surface-subtle, #312b35) !important;
+}
+
+/* Finance monthly segment chart color roles — purple scale (matches adjacent IncomeByStudents chart). */
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item--cancelled {
+    --segment-bg: #E9F3FB;
+    --segment-marker: #5A9DD1;
+    --segment-bar: #5A9DD1;
+}
+
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item--received {
+    --segment-bg: #D4E8F7;
+    --segment-marker: #005BAC;
+    --segment-bar: #005BAC;
+}
+
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item--planned {
+    --segment-bg: #E2F0FA;
+    --segment-marker: #2D7FBE;
+    --segment-bar: #2D7FBE;
+}
+
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item--debt {
+    --segment-bg: #EEF6FC;
+    --segment-marker: #7BB4DB;
+    --segment-bar: #7BB4DB;
+}
+
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item {
+    background: var(--segment-bg, var(--t-surface)) !important;
+}
+
+.repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__bar {
+    background: var(--segment-bar, var(--segment-marker, var(--t-brand))) !important;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item--cancelled {
+    --segment-bg: color-mix(in srgb, #5A9DD1 20%, var(--t-surface));
+    --segment-marker: #7BB4DB;
+    --segment-bar: #7BB4DB;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item--received {
+    --segment-bg: color-mix(in srgb, var(--accent) 38%, var(--t-surface));
+    --segment-marker: #9FCBE7;
+    --segment-bar: #9FCBE7;
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item--planned {
+    --segment-bg: color-mix(in srgb, var(--accent) 28%, var(--t-surface));
+    --segment-marker: var(--accent);
+    --segment-bar: var(--accent);
+}
+
+:where(html.dark, body.dark, .dark, .g-root_theme_dark, [data-theme="dark"]) .repeto-tochka-dash .repeto-tochka-finance .repeto-finance-segments__item--debt {
+    --segment-bg: color-mix(in srgb, #7BB4DB 22%, var(--t-surface));
+    --segment-marker: #9FCBE7;
+    --segment-bar: #9FCBE7;
+}
+
+/* Booking selected date/time must be visibly active. */
+.repeto-bk-cal-day--selected,
+.repeto-bk-time-slot--active {
+    background: var(--g-color-base-brand, #005BAC) !important;
+    color: var(--g-color-text-light-primary, #ffffff) !important;
+}
+
+.repeto-bk-time-slot--active:hover,
+.repeto-bk-cal-day--selected:hover:not(:disabled) {
+    background: var(--g-color-base-brand-hover, #004D90) !important;
+    color: var(--g-color-text-light-primary, #ffffff) !important;
+}
+
+/* Flat modal chrome for lp2 and shared Gravity dialogs. */
+.repeto-app-dialog {
+    box-shadow: var(--repeto-panel-shadow) !important;
+}
+
+.lp2__topbar,
+.repeto-app-dialog .g-dialog-header {
+    border-top: 0 !important;
+    border-bottom: 1px solid var(--repeto-line-subtle) !important;
+    background: var(--repeto-surface-elevated) !important;
+}
+
+.lp2__bottombar,
+.repeto-app-dialog .g-dialog-footer {
+    border-top: 1px solid var(--repeto-line-subtle) !important;
+    border-bottom: 0 !important;
+    background: color-mix(in srgb, var(--repeto-surface-elevated) 96%, var(--repeto-bg) 4%) !important;
+    backdrop-filter: blur(10px);
+}
+
+.repeto-app-dialog .g-dialog-body {
+    background: var(--repeto-surface-elevated) !important;
+}
+
+/* Keep phone landscape on the mobile shell. */
+@media (max-height: 520px) and (pointer: coarse) {
+    .repeto-top-header,
+    .repeto-sidebar,
+    .repeto-context-sidebar {
+        display: none !important;
+    }
+
+    .repeto-content--flat {
+        margin-left: 0 !important;
+        padding-top: 0 !important;
+    }
+
+    .repeto-mobile-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 160;
+        display: flex !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        scrollbar-width: none;
+        scroll-padding-inline: 18px;
+        background: var(--g-color-base-float);
+        border-top: 1px solid var(--g-color-line-generic);
+        box-shadow: 0 -6px 18px rgba(18, 22, 30, 0.08);
+        padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+        gap: 2px;
+    }
+
+    .repeto-mobile-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .repeto-mobile-nav__item {
+        min-width: 0 !important;
+        flex: 1 1 0 !important;
+    }
+}
+
+@media (max-width: 768px), (max-height: 520px) and (pointer: coarse) {
+    .repeto-mobile-nav {
+        scroll-padding-inline: 18px;
+    }
+}
+
+/* Public tutor widget: simple left-aligned mobile layout. */
+@media (max-width: 560px) {
+    .repeto-tp-widget__head {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        text-align: left !important;
+        gap: 12px !important;
+    }
+
+    .repeto-tp-widget__avatar {
+        width: 76px !important;
+        height: 76px !important;
+        max-height: 76px !important;
+        align-self: flex-start !important;
+    }
+
+    .repeto-tp-widget__stats {
+        justify-content: flex-start !important;
+    }
+
+    .repeto-tp-widget__meta-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .repeto-tp-widget__policy {
+        margin-left: 0;
+        align-self: flex-start;
+        text-align: left;
+    }
+
+    .repeto-tp-widget__switcher {
+        top: 6px;
+        right: 6px;
+    }
+}
