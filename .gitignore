@@ -1,0 +1,31 @@
+node_modules/
+**/node_modules/
+
+.next/
+out/
+dist/
+coverage/
+playwright-report/
+runbook-logs/
+test-results/
+frontend-gravity/test-results/
+backend/uploads/
+
+.env
+.env.*
+!.env.example
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+tmp-*.png
+landing-yandex-closer-pass.png
+test-results.json
+
+# Local source icon pack (licensed asset bundle)
+3000 + premium animated icons/
